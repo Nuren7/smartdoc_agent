@@ -1,0 +1,22 @@
+# Miljövariabler (Viktigt!)
+.env
+
+# Virtuell miljö
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Lokal databas
+*.db
+*.sqlite
+*.sqlite3
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
