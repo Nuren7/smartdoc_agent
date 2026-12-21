@@ -36,6 +36,6 @@ def analyze_sentiment(text: str) -> str:
             {"role": "user", "content": text},
         ],
     )
-    
+
     ai_sentiment = response.choices[0].message.content
     return ai_sentiment.strip() if ai_sentiment else ""
