@@ -1,5 +1,6 @@
 import json
-from typing import cast
+from typing import TypedDict, cast
+
 
 from groq import Groq
 from groq.types.chat import ChatCompletionMessageParam, ChatCompletionToolParam
@@ -8,6 +9,13 @@ from src.config import settings
 from src.tools import doc_tools
 
 client = Groq(api_key=settings.GROQ_API_KEY)
+
+
+class AIQueryResult(TypedDict):
+    answer: str
+    model_used: str
+    tokens_used: int
+    tools_called: list[str]
 
 
 def generate_summary(text: str) -> str:
@@ -46,7 +54,7 @@ def analyze_sentiment(text: str) -> str:
 
 def answer_question(
     document_content: str, prompt: str
-) -> dict[str, str | int | list[str]]:
+) -> AIQueryResult:
     messages: list[ChatCompletionMessageParam] = [
         {
             "role": "system",

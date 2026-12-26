@@ -9,7 +9,7 @@ class DocumentCreate(BaseModel):
 
 
 class DocumentResponse(BaseModel):
-    id: str
+    id: int
     title: str
     summary: str | None
     sentiment: str | None
